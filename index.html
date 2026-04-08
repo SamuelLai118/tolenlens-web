@@ -715,130 +715,18 @@
         <p class="footer-text">Every token, fully seen. Built for the AI era.</p>
     </footer>
 
+    <script src="engine.js"></script>
     <script>
-        const patterns = [
-            {
-                name: "THE COMPRESSOR",
-                savings: "~45%",
-                before: "Can you please summarize this article for me?",
-                after: "Summarize in 3 sentences.",
-                bestFor: "Summarization, extraction, reviews"
-            },
-            {
-                name: "THE DIRECTIVE",
-                savings: "~60%",
-                before: "I need your help with something - could you tell me about X?",
-                after: "Tell me X.",
-                bestFor: "Q&A, explanations, definitions"
-            },
-            {
-                name: "THE SCOPER",
-                savings: "~50%",
-                before: "Give me all the information about marketing.",
-                after: "List 5 marketing strategies for SaaS startups.",
-                bestFor: "Lists, research, exploration"
-            },
-            {
-                name: "THE FORMATTER",
-                savings: "~25%",
-                before: "What are the benefits of exercise?",
-                after: "List 4 benefits. Format: [Benefit] - [Detail].",
-                bestFor: "Structured output, reports"
-            },
-            {
-                name: "THE CONTEXT TRUNCATOR",
-                savings: "~40%",
-                before: "[Long context] Based on the above, answer X",
-                after: "Answer X. Context: [concise summary]",
-                bestFor: "RAG, document Q&A"
-            },
-            {
-                name: "THE CHAIN-OF-THOUGHT LIMITER",
-                savings: "~70%",
-                before: "Think step by step and explain your reasoning",
-                after: "[Remove - let LLM handle it naturally]",
-                bestFor: "Reasoning tasks where you need the answer"
-            },
-            {
-                name: "THE FUZZY-TO-SPECIFIC",
-                savings: "~35%",
-                before: "Make this email more professional",
-                after: "Rewrite for [job title] audience, concise tone",
-                bestFor: "Writing, editing tasks"
-            },
-            {
-                name: "THE EXAMPLE-FREE",
-                savings: "~30%",
-                before: "Like when you did X, please do Y. For example...",
-                after: "Do Y. Method: [specific approach]",
-                bestFor: "Creative, analysis"
-            },
-            {
-                name: "THE MUTUAL EXCLUSION",
-                savings: "~30%",
-                before: "Give me the pros and maybe some cons",
-                after: "List 3 pros and 2 cons of X.",
-                bestFor: "Comparisons, balanced analysis"
-            },
-            {
-                name: "THE ROLE-SCOPER",
-                savings: "~25%",
-                before: "As an AI assistant, help me with my coding problem",
-                after: "I'm a frontend engineer. Why is [component] breaking?",
-                bestFor: "Technical Q&A, domain-specific help"
-            },
-            {
-                name: "THE CONSTRAINT SETTER",
-                savings: "~20%",
-                before: "Write something good about this",
-                after: "Write 3 sentences. Tone: professional. Max 50 words.",
-                bestFor: "Creative, content generation"
-            },
-            {
-                name: "THE TASK COMBINER",
-                savings: "~60%",
-                before: "Do X. Now do Y. Then do Z. (3 calls)",
-                after: "Do X, Y, and Z in one response.",
-                bestFor: "Batch operations"
-            },
-            {
-                name: "THE CONTEXTUAL COMPRESSION",
-                savings: "~80%",
-                before: "Paste full article + 'summarize it'",
-                after: "Extract 3 key points from this: [url]",
-                bestFor: "Web content, long docs"
-            },
-            {
-                name: "THE PRIORITY ANNOUNCER",
-                savings: "~15%",
-                before: "I need help with A, B, C, D, and E",
-                after: "Priority 1: A. (Context: B supports A)",
-                bestFor: "Complex tasks, multi-step"
-            },
-            {
-                name: "THE SYSTEM-PROMPT INJECTOR",
-                savings: "~20%",
-                before: "[System prompt] + [User prompt] separately",
-                after: "Role: X. Task: Y. Constraints: Z. User: [request]",
-                bestFor: "API calls, structured agents"
-            }
-        ];
-
         function renderPatterns() {
+            const patterns = window.TokenLens.getPatterns();
             const grid = document.getElementById('patternsGrid');
             grid.innerHTML = patterns.map(p => `
                 <div class="pattern-card">
                     <div class="pattern-header">
                         <span class="pattern-name">${p.name}</span>
-                        <span class="pattern-badge">${p.savings} saved</span>
+                        <span class="pattern-badge">~${p.savings}% saved</span>
                     </div>
-                    <div class="pattern-example">
-                        <div class="pattern-example-label">Before</div>
-                        <div class="pattern-before">${p.before}</div>
-                        <div class="pattern-example-label">After</div>
-                        <div class="pattern-after">${p.after}</div>
-                    </div>
-                    <div class="pattern-footer">Best for: ${p.bestFor}</div>
+                    <div class="pattern-footer" style="padding-top: 0; border: none;">${p.description}</div>
                 </div>
             `).join('');
         }
@@ -847,60 +735,12 @@
             const input = document.getElementById('inputPrompt').value.trim();
             if (!input) return;
 
-            // Simple optimization: detect pattern and apply
-            let optimized = input;
-            let patternName = "COMPRESSOR";
-            let savings = "~45%";
-
-            // Rule-based optimization
-            if (input.toLowerCase().includes('can you') || input.toLowerCase().includes('please')) {
-                optimized = optimized
-                    .replace(/can you please\s*/gi, '')
-                    .replace(/could you\s*/gi, '')
-                    .replace(/would you mind\s*/gi, '')
-                    .replace(/i need you to\s*/gi, '')
-                    .replace(/i want you to\s*/gi, '');
-                patternName = "COMPRESSOR";
-                savings = "~45%";
-            } else if (input.toLowerCase().includes('tell me') || input.toLowerCase().includes('explain')) {
-                optimized = optimized
-                    .replace(/i need your help with something -?\s*/gi, '')
-                    .replace(/i was wondering if you could\s*/gi, '');
-                patternName = "DIRECTIVE";
-                savings = "~60%";
-            } else if (input.toLowerCase().includes('all the information')) {
-                optimized = optimized.replace(/give me all the information about\s*(.+?)\s*\.?$/i, 'List 5 $1.');
-                patternName = "SCOPER";
-                savings = "~50%";
-            } else if (input.toLowerCase().includes('step by step')) {
-                optimized = input.replace(/think step by step and explain your reasoning\s*/gi, '');
-                patternName = "CHAIN-OF-THOUGHT LIMITER";
-                savings = "~70%";
-            } else if (input.toLowerCase().includes('pros and cons') || input.toLowerCase().includes('advantages and disadvantages')) {
-                const match = input.match(/(pros and cons|advantages and disadvantages)/i);
-                if (match) {
-                    optimized = input.replace(/give me\s*(the\s*)?/i, 'List 3 pros and 2 cons of ');
-                }
-                patternName = "MUTUAL EXCLUSION";
-                savings = "~30%";
-            } else {
-                // Default: trim and compress
-                optimized = optimized
-                    .replace(/\s+/g, ' ')
-                    .trim();
-                if (optimized.length < input.length * 0.8) {
-                    patternName = "COMPRESSOR";
-                    savings = "~45%";
-                }
-            }
-
-            // Capitalize first letter
-            optimized = optimized.charAt(0).toUpperCase() + optimized.slice(1);
-
-            document.getElementById('outputPrompt').value = optimized;
-            document.getElementById('patternUsed').textContent = patternName;
-            document.getElementById('savingsBadge').textContent = savings + ' tokens saved';
-            document.getElementById('optimizedText').textContent = optimized;
+            const result = window.TokenLens.optimize(input);
+            
+            document.getElementById('outputPrompt').value = result.optimized;
+            document.getElementById('patternUsed').textContent = result.patternName;
+            document.getElementById('savingsBadge').textContent = `~${result.savingsPercent}% tokens saved`;
+            document.getElementById('optimizedText').textContent = result.optimized;
             document.getElementById('resultBox').classList.add('show');
         }
 
