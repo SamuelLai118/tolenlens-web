@@ -1,0 +1,91 @@
+# TokenLens Prompt Patterns - Draft v1
+
+## 1. THE COMPRESSOR
+Before: "Can you please summarize this article for me?"
+After:  "Summarize in 3 sentences."
+Token Savings: ~45%
+Best for: summarization, extraction, reviews
+
+## 2. THE DIRECTIVE
+Before: "I need your help with something - could you tell me about X?"
+After:  "Tell me X."
+Token Savings: ~60%
+Best for: Q&A, explanations, definitions
+
+## 3. THE SCOPER
+Before: "Give me all the information about marketing."
+After:  "List 5 marketing strategies for SaaS startups."
+Token Savings: ~50%
+Best for: lists, research, exploration
+
+## 4. THE FORMATTER
+Before: "What are the benefits of exercise?" (vague)
+After:  "List 4 benefits of exercise. Format: [Benefit] - [Detail]."
+Token Savings: ~25%
+Best for: structured output, reports
+
+## 5. THE CONTEXT TRUNCATOR
+Before: "[Long context] Based on the above, answer X"
+After:  "Answer X. Context: [concise]"
+Token Savings: ~40%
+Best for: RAG, document Q&A
+
+## 6. THE CHAIN-OF-THOUGHT LIMITER
+Before: "Think step by step and explain your reasoning process"
+After:  [Remove - let LLM handle it naturally]
+Token Savings: ~70%
+Best for: reasoning tasks where you just need the answer
+
+## 7. THE FUZZY-TO-SPECIFIC REFINER
+Before: "Make this email more professional"
+After:  "Rewrite for [job title] audience, concise tone"
+Token Savings: ~35%
+Best for: writing, editing
+
+## 8. THE EXAMPLE-FREE PROMPTER
+Before: "Like when you did X in that other case, please do Y"
+After:  "Do Y. Method: [specific approach]"
+Token Savings: ~30%
+Best for: creative, analysis
+
+## 9. THE MUTUAL EXCLUSION MARKER
+Before: "Give me the pros and maybe some cons"
+After:  "List 3 pros and 2 cons of X."
+Token Savings: ~30%
+Best for: comparisons, balanced analysis
+
+## 10. THE ROLE-SCOPER
+Before: "As an AI assistant, help me with my coding problem"
+After:  "I'm a frontend engineer. Why is [component] breaking?"
+Token Savings: ~25%
+Best for: technical Q&A, domain-specific help
+
+## 11. THE CONSTRAINT SETTER
+Before: "Write something good about this"
+After:  "Write 3 sentences. Tone: professional. Max 50 words."
+Token Savings: ~20%
+Best for: creative, content generation
+
+## 12. THE REPEATED TASK COMBINER
+Before: "Do X. Now do Y. Then do Z." (3 calls)
+After:  "Do X, Y, and Z in one response."
+Token Savings: ~60%
+Best for: batch operations
+
+## 13. THE CONTEXTUAL COMPRESSION
+Before: Paste full article + "summarize it"
+After:  "Extract 3 key points from this: [url]"
+Token Savings: ~80%
+Best for: web content, long docs
+
+## 14. THE PRIORITY ANNOUNCER
+Before: "I need help with A, B, C, D, and E"
+After:  "Priority 1: A. (Context: B supports A, C is optional)"
+Token Savings: ~15%
+Best for: complex tasks, multi-step
+
+## 15. THE SYSTEM-PROMPT INJECTOR
+Before: Separate system prompt + user prompt
+After:  "Role: X. Task: Y. Constraints: Z. User: [actual request]"
+Token Savings: ~20%
+Best for: API calls, structured agents

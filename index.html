@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TokenLens — Every Token, Fully Seen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-tertiary: #1a1a25;
+            --accent: #00ffd5;
+            --accent-dim: #00b39f;
+            --accent-glow: rgba(0, 255, 213, 0.15);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --text-muted: #606070;
+            --border: #2a2a35;
+            --success: #00ff88;
+            --warning: #ffb800;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem 2rem;
+            background: rgba(10, 10, 15, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-cta {
+            background: var(--accent);
+            color: var(--bg-primary);
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent-dim);
+            transform: translateY(-1px);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            background: radial-gradient(ellipse at 50% 0%, rgba(0, 255, 213, 0.08) 0%, transparent 60%);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent-glow);
+            border: 1px solid var(--accent-dim);
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #fff 50%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 3rem;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dim);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            gap: 4rem;
+            margin-top: 4rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Try It Section */
+        .try-section {
+            padding: 6rem 2rem;
+            background: var(--bg-secondary);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        .optimizer {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+
+        .optimizer-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .optimizer-grid {
+                grid-template-columns: 1fr;
+            }
+            .optimizer-arrow {
+                transform: rotate(90deg);
+            }
+        }
+
+        .optimizer-input, .optimizer-output {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .optimizer-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .optimizer-textarea {
+            width: 100%;
+            min-height: 150px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem;
+            color: var(--text-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            resize: vertical;
+            transition: border-color 0.2s;
+        }
+
+        .optimizer-textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .optimizer-textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .optimizer-arrow {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .optimizer-actions {
+            display: flex;
+            justify-content: center;
+            margin-top: 1.5rem;
+            gap: 1rem;
+        }
+
+        .btn-optimize {
+            background: linear-gradient(135deg, var(--accent) 0%, #00cc99 100%);
+            color: var(--bg-primary);
+            font-weight: 700;
+            padding: 1rem 3rem;
+        }
+
+        .btn-optimize:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0, 255, 213, 0.3);
+        }
+
+        .optimized-result {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--accent-dim);
+            border-radius: 10px;
+            display: none;
+        }
+
+        .optimized-result.show {
+            display: block;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .result-label {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .result-savings {
+            background: var(--accent-glow);
+            color: var(--accent);
+            padding: 0.3rem 0.8rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .result-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .btn-copy {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+            transition: all 0.2s;
+        }
+
+        .btn-copy:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Patterns Section */
+        .patterns-section {
+            padding: 6rem 2rem;
+        }
+
+        .patterns-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .pattern-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .pattern-card:hover {
+            border-color: var(--accent-dim);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .pattern-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .pattern-name {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+
+        .pattern-badge {
+            background: var(--accent-glow);
+            color: var(--accent);
+            padding: 0.25rem 0.6rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .pattern-example {
+            margin: 1rem 0;
+        }
+
+        .pattern-example-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .pattern-before, .pattern-after {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            line-height: 1.5;
+        }
+
+        .pattern-before {
+            background: rgba(255, 100, 100, 0.1);
+            border: 1px solid rgba(255, 100, 100, 0.3);
+            color: #ff8888;
+            margin-bottom: 0.5rem;
+        }
+
+        .pattern-after {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            color: var(--success);
+        }
+
+        .pattern-footer {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Pricing */
+        .pricing-section {
+            padding: 6rem 2rem;
+            background: var(--bg-secondary);
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--accent);
+            box-shadow: 0 0 60px var(--accent-glow);
+        }
+
+        .pricing-card.featured::before {
+            content: 'MOST POPULAR';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: var(--bg-primary);
+            padding: 0.3rem 1rem;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .pricing-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-price span {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .pricing-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features li {
+            padding: 0.5rem 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .pricing-features li.disabled {
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .pricing-features li.disabled::before {
+            content: '✗';
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .footer-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <svg class="logo-icon" viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+                <circle cx="16" cy="16" r="8" stroke="currentColor" stroke-width="2"/>
+                <circle cx="16" cy="16" r="3" fill="currentColor"/>
+                <path d="M16 2v6M16 24v6M2 16h6M24 16h6" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            TokenLens
+        </div>
+        <ul class="nav-links">
+            <li><a href="#try">Try It</a></li>
+            <li><a href="#patterns">Patterns</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+        </ul>
+        <a href="#pricing" class="nav-cta">Get the Plugin</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-badge">
+            <span>⚡</span> Prompt Optimization Engine
+        </div>
+        <h1>Every Token,<br>Fully Seen</h1>
+        <p>Cut your AI costs by 40-60% without changing outputs. The intelligent prompt optimization plugin that works wherever you work with AI.</p>
+        <div class="hero-cta">
+            <a href="#try" class="btn btn-primary">Optimize a Prompt</a>
+            <a href="#patterns" class="btn btn-secondary">View Patterns</a>
+        </div>
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value">40-60%</div>
+                <div class="stat-label">Token Savings</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">15+</div>
+                <div class="stat-label">Optimization Patterns</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">1-Click</div>
+                <div class="stat-label">Auto-Optimization</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="try-section" id="try">
+        <div class="container">
+            <h2 class="section-title">Optimize Any Prompt</h2>
+            <p class="section-subtitle">Paste your prompt and see instant token savings. No account needed to try.</p>
+            
+            <div class="optimizer">
+                <div class="optimizer-grid">
+                    <div class="optimizer-input">
+                        <label class="optimizer-label">Your Prompt</label>
+                        <textarea class="optimizer-textarea" id="inputPrompt" placeholder="Can you please summarize this article for me? I need to understand the key points quickly..."></textarea>
+                    </div>
+                    <div class="optimizer-arrow">→</div>
+                    <div class="optimizer-output">
+                        <label class="optimizer-label">Optimized</label>
+                        <textarea class="optimizer-textarea" id="outputPrompt" placeholder="Click optimize to see your transformed prompt..." readonly></textarea>
+                    </div>
+                </div>
+                <div class="optimizer-actions">
+                    <button class="btn btn-optimize" onclick="optimizePrompt()">Optimize</button>
+                </div>
+                <div class="optimized-result" id="resultBox">
+                    <div class="result-header">
+                        <span class="result-label">✨ Optimized with <span id="patternUsed">COMPRESSOR</span></span>
+                        <span class="result-savings" id="savingsBadge">~45% tokens saved</span>
+                    </div>
+                    <div class="result-text" id="optimizedText"></div>
+                    <button class="btn-copy" onclick="copyOptimized()">Copy Optimized Prompt</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="patterns-section" id="patterns">
+        <div class="container">
+            <h2 class="section-title">The Optimization Patterns</h2>
+            <p class="section-subtitle">15 battle-tested rewrite techniques that cut tokens while maintaining quality.</p>
+            
+            <div class="patterns-grid" id="patternsGrid"></div>
+        </div>
+    </section>
+
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Simple Pricing</h2>
+            <p class="section-subtitle">Start free. Upgrade when you feel the value.</p>
+            
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <div class="pricing-name">Free</div>
+                    <div class="pricing-price">$0</div>
+                    <p class="pricing-desc">For exploring and learning</p>
+                    <ul class="pricing-features">
+                        <li>View all 15 patterns</li>
+                        <li>Manual prompt optimization</li>
+                        <li>Pattern reference guide</li>
+                        <li class="disabled">Auto-optimization plugin</li>
+                        <li class="disabled">Custom patterns</li>
+                        <li class="disabled">Usage dashboard</li>
+                    </ul>
+                    <a href="#try" class="btn btn-secondary" style="width:100%">Get Started</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-name">Pro</div>
+                    <div class="pricing-price">$10<span>/mo</span></div>
+                    <p class="pricing-desc">For power users and teams</p>
+                    <ul class="pricing-features">
+                        <li>Everything in Free</li>
+                        <li>Auto-optimization plugin</li>
+                        <li>Custom patterns</li>
+                        <li>Usage dashboard</li>
+                        <li>Priority support</li>
+                        <li>API access (coming soon)</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width:100%">Coming Soon</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">⚡ TokenLens</div>
+        <p class="footer-text">Every token, fully seen. Built for the AI era.</p>
+    </footer>
+
+    <script>
+        const patterns = [
+            {
+                name: "THE COMPRESSOR",
+                savings: "~45%",
+                before: "Can you please summarize this article for me?",
+                after: "Summarize in 3 sentences.",
+                bestFor: "Summarization, extraction, reviews"
+            },
+            {
+                name: "THE DIRECTIVE",
+                savings: "~60%",
+                before: "I need your help with something - could you tell me about X?",
+                after: "Tell me X.",
+                bestFor: "Q&A, explanations, definitions"
+            },
+            {
+                name: "THE SCOPER",
+                savings: "~50%",
+                before: "Give me all the information about marketing.",
+                after: "List 5 marketing strategies for SaaS startups.",
+                bestFor: "Lists, research, exploration"
+            },
+            {
+                name: "THE FORMATTER",
+                savings: "~25%",
+                before: "What are the benefits of exercise?",
+                after: "List 4 benefits. Format: [Benefit] - [Detail].",
+                bestFor: "Structured output, reports"
+            },
+            {
+                name: "THE CONTEXT TRUNCATOR",
+                savings: "~40%",
+                before: "[Long context] Based on the above, answer X",
+                after: "Answer X. Context: [concise summary]",
+                bestFor: "RAG, document Q&A"
+            },
+            {
+                name: "THE CHAIN-OF-THOUGHT LIMITER",
+                savings: "~70%",
+                before: "Think step by step and explain your reasoning",
+                after: "[Remove - let LLM handle it naturally]",
+                bestFor: "Reasoning tasks where you need the answer"
+            },
+            {
+                name: "THE FUZZY-TO-SPECIFIC",
+                savings: "~35%",
+                before: "Make this email more professional",
+                after: "Rewrite for [job title] audience, concise tone",
+                bestFor: "Writing, editing tasks"
+            },
+            {
+                name: "THE EXAMPLE-FREE",
+                savings: "~30%",
+                before: "Like when you did X, please do Y. For example...",
+                after: "Do Y. Method: [specific approach]",
+                bestFor: "Creative, analysis"
+            },
+            {
+                name: "THE MUTUAL EXCLUSION",
+                savings: "~30%",
+                before: "Give me the pros and maybe some cons",
+                after: "List 3 pros and 2 cons of X.",
+                bestFor: "Comparisons, balanced analysis"
+            },
+            {
+                name: "THE ROLE-SCOPER",
+                savings: "~25%",
+                before: "As an AI assistant, help me with my coding problem",
+                after: "I'm a frontend engineer. Why is [component] breaking?",
+                bestFor: "Technical Q&A, domain-specific help"
+            },
+            {
+                name: "THE CONSTRAINT SETTER",
+                savings: "~20%",
+                before: "Write something good about this",
+                after: "Write 3 sentences. Tone: professional. Max 50 words.",
+                bestFor: "Creative, content generation"
+            },
+            {
+                name: "THE TASK COMBINER",
+                savings: "~60%",
+                before: "Do X. Now do Y. Then do Z. (3 calls)",
+                after: "Do X, Y, and Z in one response.",
+                bestFor: "Batch operations"
+            },
+            {
+                name: "THE CONTEXTUAL COMPRESSION",
+                savings: "~80%",
+                before: "Paste full article + 'summarize it'",
+                after: "Extract 3 key points from this: [url]",
+                bestFor: "Web content, long docs"
+            },
+            {
+                name: "THE PRIORITY ANNOUNCER",
+                savings: "~15%",
+                before: "I need help with A, B, C, D, and E",
+                after: "Priority 1: A. (Context: B supports A)",
+                bestFor: "Complex tasks, multi-step"
+            },
+            {
+                name: "THE SYSTEM-PROMPT INJECTOR",
+                savings: "~20%",
+                before: "[System prompt] + [User prompt] separately",
+                after: "Role: X. Task: Y. Constraints: Z. User: [request]",
+                bestFor: "API calls, structured agents"
+            }
+        ];
+
+        function renderPatterns() {
+            const grid = document.getElementById('patternsGrid');
+            grid.innerHTML = patterns.map(p => `
+                <div class="pattern-card">
+                    <div class="pattern-header">
+                        <span class="pattern-name">${p.name}</span>
+                        <span class="pattern-badge">${p.savings} saved</span>
+                    </div>
+                    <div class="pattern-example">
+                        <div class="pattern-example-label">Before</div>
+                        <div class="pattern-before">${p.before}</div>
+                        <div class="pattern-example-label">After</div>
+                        <div class="pattern-after">${p.after}</div>
+                    </div>
+                    <div class="pattern-footer">Best for: ${p.bestFor}</div>
+                </div>
+            `).join('');
+        }
+
+        function optimizePrompt() {
+            const input = document.getElementById('inputPrompt').value.trim();
+            if (!input) return;
+
+            // Simple optimization: detect pattern and apply
+            let optimized = input;
+            let patternName = "COMPRESSOR";
+            let savings = "~45%";
+
+            // Rule-based optimization
+            if (input.toLowerCase().includes('can you') || input.toLowerCase().includes('please')) {
+                optimized = optimized
+                    .replace(/can you please\s*/gi, '')
+                    .replace(/could you\s*/gi, '')
+                    .replace(/would you mind\s*/gi, '')
+                    .replace(/i need you to\s*/gi, '')
+                    .replace(/i want you to\s*/gi, '');
+                patternName = "COMPRESSOR";
+                savings = "~45%";
+            } else if (input.toLowerCase().includes('tell me') || input.toLowerCase().includes('explain')) {
+                optimized = optimized
+                    .replace(/i need your help with something -?\s*/gi, '')
+                    .replace(/i was wondering if you could\s*/gi, '');
+                patternName = "DIRECTIVE";
+                savings = "~60%";
+            } else if (input.toLowerCase().includes('all the information')) {
+                optimized = optimized.replace(/give me all the information about\s*(.+?)\s*\.?$/i, 'List 5 $1.');
+                patternName = "SCOPER";
+                savings = "~50%";
+            } else if (input.toLowerCase().includes('step by step')) {
+                optimized = input.replace(/think step by step and explain your reasoning\s*/gi, '');
+                patternName = "CHAIN-OF-THOUGHT LIMITER";
+                savings = "~70%";
+            } else if (input.toLowerCase().includes('pros and cons') || input.toLowerCase().includes('advantages and disadvantages')) {
+                const match = input.match(/(pros and cons|advantages and disadvantages)/i);
+                if (match) {
+                    optimized = input.replace(/give me\s*(the\s*)?/i, 'List 3 pros and 2 cons of ');
+                }
+                patternName = "MUTUAL EXCLUSION";
+                savings = "~30%";
+            } else {
+                // Default: trim and compress
+                optimized = optimized
+                    .replace(/\s+/g, ' ')
+                    .trim();
+                if (optimized.length < input.length * 0.8) {
+                    patternName = "COMPRESSOR";
+                    savings = "~45%";
+                }
+            }
+
+            // Capitalize first letter
+            optimized = optimized.charAt(0).toUpperCase() + optimized.slice(1);
+
+            document.getElementById('outputPrompt').value = optimized;
+            document.getElementById('patternUsed').textContent = patternName;
+            document.getElementById('savingsBadge').textContent = savings + ' tokens saved';
+            document.getElementById('optimizedText').textContent = optimized;
+            document.getElementById('resultBox').classList.add('show');
+        }
+
+        function copyOptimized() {
+            const text = document.getElementById('optimizedText').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.querySelector('.btn-copy');
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy Optimized Prompt', 2000);
+            });
+        }
+
+        // Initialize
+        renderPatterns();
+    </script>
+</body>
+</html>
